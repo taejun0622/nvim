@@ -19,39 +19,41 @@ return {
     },
   },
 
-  -- Neo-tree on the right side
+  -- Disable neo-tree (use snacks explorer instead)
+  { "nvim-neo-tree/neo-tree.nvim", enabled = false },
+
+  -- Disable LazyVim default terminal to avoid conflicts
   {
-    "nvim-neo-tree/neo-tree.nvim",
-    opts = {
-      window = {
-        position = "right",
-        width = 35,
-      },
+    "folke/snacks.nvim",
+    keys = {
+      { "<c-/>", false },
+      { "<c-_>", false },
     },
   },
 
-  -- Terminal on the right side
+  -- Terminal (toggleterm)
   {
     "akinsho/toggleterm.nvim",
     version = "*",
-    keys = {
-      { "<C-`>", "<cmd>ToggleTerm direction=vertical<cr>", desc = "Toggle Terminal" },
-      { "<leader>tt", "<cmd>ToggleTerm direction=vertical<cr>", desc = "Toggle Terminal" },
-      { "<leader>tf", "<cmd>ToggleTerm direction=float<cr>", desc = "Float Terminal" },
-    },
-    opts = {
-      size = function(term)
-        if term.direction == "vertical" then
-          return vim.o.columns * 0.4
-        end
-        return 15
-      end,
-      open_mapping = [[<C-`>]],
-      direction = "vertical",
-      shade_terminals = false,
-      persist_size = true,
-      close_on_exit = true,
-      shell = vim.o.shell,
-    },
+    lazy = false,
+    config = function()
+      require("toggleterm").setup({
+        size = function(term)
+          if term.direction == "vertical" then
+            return vim.o.columns * 0.4
+          end
+          return 15
+        end,
+        open_mapping = false,
+        direction = "vertical",
+        shade_terminals = false,
+        persist_size = true,
+        close_on_exit = true,
+        shell = vim.o.shell,
+      })
+      vim.keymap.set("n", [[<C-\>]], "<cmd>ToggleTerm direction=vertical<cr>", { desc = "Toggle Terminal" })
+      vim.keymap.set("n", "<leader>tt", "<cmd>ToggleTerm direction=vertical<cr>", { desc = "Toggle Terminal" })
+      vim.keymap.set("n", "<leader>tf", "<cmd>ToggleTerm direction=float<cr>", { desc = "Float Terminal" })
+    end,
   },
 }
